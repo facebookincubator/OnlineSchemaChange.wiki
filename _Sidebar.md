@@ -1,5 +1,6 @@
 * [[How OSC works|How-OSC-works]]
 * [[Expectation|Expectation]]
+* [[OSC as a module|OSC-as-a-Module]]
 * [[Limitation|Limitation]]
 * [[How to Contribute|How-to-Contribute]]
 * [[How to Submit an Issue|How-to-Submit-an-Issue]]
