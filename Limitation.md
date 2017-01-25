@@ -9,3 +9,5 @@
 **Use `test_cli.py` to go through all integration test cases to make sure `OSC` supports your MySQL environment.**
 
 * Rename column is not supported
+* Original schema must **NOT** have existing `TRIGGER`
+* Original schema must **NOT** referencing or being referenced by a `FOREIGN KEY`
