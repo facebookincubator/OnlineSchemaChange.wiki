@@ -64,7 +64,7 @@ OnlineSchemaChange requires
 
 ## Installing OnlineSchemaChange
 
-Run following command to solve dependency
+Run following command to install dependency
 ```
 python setup.py install
 ```
