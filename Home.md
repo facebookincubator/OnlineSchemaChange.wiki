@@ -58,26 +58,21 @@ osc_cli direct --ddl-file-list=foo.sql --socket=/tmp/mysql.socket --database=tes
 
 
 ## Requirements
-__________ requires or works with
-* Mac OS X or Linux
-* ...
+OnlineSchemaChange requires 
+* python >= 2.7
+* python module: pyparsing, [MySQLdb](https://github.com/facebook/mysqlclient-python)
 
-## Installing __________
+## Installing OnlineSchemaChange
 ...
 
-## How __________ works
-...
+## How OnlineSchemaChange works
 
-## Full documentation
-...
+Check wiki page for more detail, and some advanced usage.
 
-## Join the __________ community
-* Website:
-* Facebook page:
-* Mailing list
-* irc: 
-See the CONTRIBUTING file for how to help out.
+## How to contribute
+Check this wiki page if you want to contribute to this project.
+
 
 ## License
-__________ is BSD-licensed. We also provide an additional patent grant.
+OnlineSchemaChange is BSD-licensed. We also provide an additional patent grant.
 
