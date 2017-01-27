@@ -63,7 +63,13 @@ OnlineSchemaChange requires
 * python module: pyparsing, [MySQLdb](https://github.com/facebook/mysqlclient-python)
 
 ## Installing OnlineSchemaChange
-...
+
+Run following command to solve dependency
+```
+python setup.py install
+```
+
+If you already have the dependency installed, you'll able to run `osc_cli` directly.
 
 ## How OnlineSchemaChange works
 
