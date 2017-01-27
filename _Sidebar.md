@@ -1,6 +1,5 @@
 * [[How OSC works|How-OSC-works]]
 * [[Best Practice|Best-Practice]]
-* [[Expectation|Expectation]]
 * [[Limitation|Limitation]]
 * [[Q&A|Q-&-A]]
 * [[OSC as a module|OSC-as-a-Module]]
