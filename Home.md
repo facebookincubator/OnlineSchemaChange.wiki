@@ -76,7 +76,7 @@ If you already have the dependency installed, you'll able to run `osc_cli` direc
 Check wiki page for more detail, and some advanced usage.
 
 ## How to contribute
-Check this wiki page if you want to contribute to this project.
+Check this [[wiki page|How-to-Contribute]] if you want to contribute to this project.
 
 
 ## License
