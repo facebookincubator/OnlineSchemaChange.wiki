@@ -5,5 +5,4 @@
 * [[Q&A|Q-&-A]]
 * [[OSC as a module|OSC-as-a-Module]]
 * [[How to Contribute|How-to-Contribute]]
-* [[How to Submit an Issue|How-to-Submit-an-Issue]]
 * [[Future Work|Future-Work]]
