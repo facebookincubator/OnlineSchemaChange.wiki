@@ -1,4 +1,4 @@
-## Make Sure OSC is Compatible with Your Environment
+## Make Sure OSC is Compatible with Your Setup
 
 Though fully tested, we don't have enough resources to cover all OS/MySQL combinations. Also there are many forks of MySQL that may or may not act in different ways from the vanilla MySQL server. It's always recommended to run integration tests before running `OSC` against your production instances. If possible, run `OSC` against in your test environments with some real data to make sure it won't break things.
 
