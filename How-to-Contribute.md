@@ -11,5 +11,5 @@ If you want to have a deep conversation, join us on this slack channel: https://
 
 Any code changes for adding features or fixing bugs, we suggest having both unittest case and integration test cases implemented and log outputs reflecting that the changes involved have been tested and works in the pull request. 
 
-Unit tests can be put under `osc/tests` with proper naming. 
-Integration tests can be put under `osc/tests/integration`
+Unit tests should be put under `osc/tests` with proper naming. 
+Integration tests should be put under `osc/tests/integration`
