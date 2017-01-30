@@ -5,4 +5,5 @@
 * [[Q&A|Q-&-A]]
 * [[OSC as a module|OSC-as-a-Module]]
 * [[How to Contribute|How-to-Contribute]]
+* [[Write an Integration Test Case|Write-an-Integration-Test-Case]]
 * [[Future Work|Future-Work]]
