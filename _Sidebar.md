@@ -1,6 +1,7 @@
 * [[How OSC works|How-OSC-works]]
 * [[Best Practice|Best-Practice]]
 * [[Advanced Features|Advanced-Features]]
+* [[Use Hooks|Use-Hooks]]
 * [[Limitation|Limitation]]
 * [[Q&A|Q-&-A]]
 * [[OSC as a module|OSC-as-a-Module]]
