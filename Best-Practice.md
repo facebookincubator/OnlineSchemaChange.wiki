@@ -2,7 +2,7 @@
 
 Though fully tested, we don't have enough resources to cover all OS/MySQL combinations. Also there are many forks of MySQL that may or may not act in different ways from the vanilla MySQL server. It's always recommended to run integration tests before running `OSC` against your production instances. If possible, run `OSC` against in your test environments with some real data to make sure it won't break things.
 
-## Be Careful When Running against a Table without an existing PK
+## Be Careful When Running against a Table without PK/UK
 Because it's impossible to do efficient chunking if there's no existing PK/UK on the table, osc will always result in a full table dump and reload. Which will cause 2 big transaction being open. This may cause trouble if your workload has some very hot rows. A long opened transaction will result in lots of row recreation inside InnoDB and hurt the performance.
 
 So keep a close eye on this kind of operation if you choose to run OSC against a table without PK/UK.
