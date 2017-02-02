@@ -25,3 +25,7 @@ Any code changes for adding features or fixing bugs, we suggest having both unit
 
 Unit tests should be put under `osc/tests` with proper naming. 
 Integration tests should be put under `osc/tests/integration`
+
+# Submit feature request
+
+If you find some feature is missing from `osc_cli` which prevent you from putting it into your production environment. Feel free to submit a feature request. Please check known [[Limitation|Limitation]] and existing requests first before firing one.
