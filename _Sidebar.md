@@ -2,7 +2,6 @@ Basic
 * [[How OSC works|How-OSC-works]]
 * [[Best Practice|Best-Practice]]
 * [[Limitation|Limitation]]
-* [[Q&A|Q-&-A]]
 * [[Future Work|Future-Work]]
 
 Advanced
