@@ -96,3 +96,16 @@ The string you put here for `err_key` should be one of those defined under `osc/
 
 ## Best practise
 
+Most of the time you will need the following files for a normal integration test:
+
+```
+    drwxr-xr-x. 31 832 Jan 11 14:45 ..
+    -rw-r--r--.  1 359 Dec 20 10:33 before.sql
+    -rw-r--r--.  1 529 Dec 20 10:33 config.json
+    -rw-r--r--.  1  31 Dec 20 10:33 drop.sql
+    -rw-r--r--.  1 250 Dec 20 10:33 new.sql
+```
+
+- **before.sql**: Executed as "before_init_connection". To make sure we have a table existing before running schema change for it
+- **drop.sql**: Executed as "after_run_ddl". To make sure the test table we've created is dropped after running the test.
+- **new.sql**: Contains the desired schema.
