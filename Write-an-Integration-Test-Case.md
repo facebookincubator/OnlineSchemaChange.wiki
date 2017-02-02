@@ -16,6 +16,8 @@ Each test case consists some SQL files and one config file in JSON format. It lo
 
 Each `.sql` file stands for a set of SQL operations to be executed at certain point during OSC, while `config.json` will determine when these files will be executed.
 
+---
+
 ## config.json 
 
 The `config.json` decides when and how those SQL files will be run during OSC, and which particular parameters would be passed into OSC. The content of this file looks like below:
@@ -50,13 +52,11 @@ We will go through each sessions of this file. Before we start, there's one sing
 
 IMPORTANT: Be sure to make this file strictly JSON compatible. Adding comma at the end of a list will cause an JSON parse error. This is not Python!!!
 
----
 
 ### `params` section
 
 All the parameters and their value will be passed into CopyPayload through `**kwargs` just like we're executing OSC from CLI. 
 
----
 
 ### `hooks` section
 
@@ -70,7 +70,15 @@ See also: [[Use Hooks|Use-Hooks]].
 When running integration tests, files ending with `.sql` extension will be executed as a `SQLHook` from `dba/osc/lib/hook`. 
 
 
-### `.sql` Files
+### `expect_result` section
+
+If your test case is meant to test an Exception being raised from OSC, then you can put something like `"err_key": "NO_PK_EXIST"` to this section. Otherwise you can just leave this section blank, which means you're expecting this schema change to successfully finish. 
+
+The string you put here for `err_key` should be one of those defined under `osc/lib/errors.py`.
+
+---
+
+## `.sql` Files
 There're two different types of SQL you can put inside `.sql` files.
 
 **NON-SELECT**
@@ -86,14 +94,7 @@ SELECT `id`, `data` FROM `table1` WHERE `id` = 2;
 
 NOTE: Be sure not to use Tab autoexpand in your text editor. Column delimiter should only be "\t"
 
-
 ---
-
-## `expect_result` section
-
-If your test case is meant to test an Exception being raised from OSC, then you can put something like `"err_key": "NO_PK_EXIST"` to this section. Otherwise you can just leave this section blank, which means you're expecting this schema change to successfully finish. 
-
-The string you put here for `err_key` should be one of those defined under `osc/lib/errors.py`.
 
 
 ## Best practise
