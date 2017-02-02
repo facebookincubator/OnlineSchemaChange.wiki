@@ -6,6 +6,18 @@ All kinds of input to this project are welcomed. You can help improving `OSC` by
 
 If you want to have a deep conversation, join us on this slack channel: https://onlineschemachange.slack.com/
 
+# Submit bug reports
+
+If you find OSC fails to run a schema change for you, feel free to fire a bug report. We encourage you to provide as much as information as possible. Below are the details that will help us investigate and reproduce the issue:
+
+* MySQL Version, Python Version
+* MySQL Running configure if relavant
+* Original schema and desired schema (subs out sensitive informations if necessary)
+* `osc_cli` options used 
+* Log output from the failed `osc_cli` attempt 
+
+If you could provide an integration test case that can reproduce the issue, that's even greater. This way we can make sure the patch actually fix the reported issue. See  for [[Write an Integration Test Case|Write-an-Integration-Test-Case]]
+more detail
 
 # Submit patches
 
