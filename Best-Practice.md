@@ -18,8 +18,5 @@ So keep a close eye on this kind of operation if you choose to run OSC against a
 
 ## Run OSC on MyRocks
 
-
-## Pro Tips
-
 * If you're running schema change for MyRocks tables, `--fast-index-recreation` is recommended
 
