@@ -1,4 +1,3 @@
-NOTE: Be sure not to use Tab autoexpand in your text editor. Column delimiter should only be "\t"
 
 ## Folder Layout
 
@@ -84,6 +83,9 @@ If the file starts with a `SELECT` query, then all the rest content after `SELEC
 SELECT `id`, `data` FROM `table1` WHERE `id` = 2;
 2       c
 ```
+
+NOTE: Be sure not to use Tab autoexpand in your text editor. Column delimiter should only be "\t"
+
 
 ---
 
