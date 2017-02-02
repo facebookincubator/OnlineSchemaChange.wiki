@@ -1,7 +1,4 @@
 
-## Pro Tips
-* If you're running schema change for MyRocks tables, `--fast-index-recreation` is recommended
-
 ## Use OSC for `ALTER TABLE IGNORE`
 
 This is useful when you want to add UK/PK on an existing table which has conflicting data into, and you don't care about which row to keep while adding indexes. MySQL doesn't support `ALTER TABLE IGNORE` for `INNODB`. However you can do this with OSC. 
