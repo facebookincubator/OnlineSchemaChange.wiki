@@ -15,5 +15,6 @@ There're some example hooks already implemented under `osc/lib/hook.py`. Basical
 ```
 class NoopHook(HookBase):
     def _execute(self, payload):
+        # add more stuff here
         log.debug("Noop hook, doing nothing here")
 ```
