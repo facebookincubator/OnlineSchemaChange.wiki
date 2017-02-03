@@ -1,6 +1,6 @@
 ## Use Hooks
 
-### When Hook is Useful
+### When hook is useful
 
 You may want to interact with OSC when it is running. Hook is a good fit for following use cases:
 
@@ -8,3 +8,6 @@ You may want to interact with OSC when it is running. Hook is a good fit for fol
 * Get more insights about the running OSC
 * Execute a piece of Python code or make a remote thrift call to interactive with your internal environment
 
+### How to use a hook
+
+There're some example hooks already implemented under `osc/lib/hook.py`. Basically all hooks should derive from `HookBase` and implement the `_execute` function. The simplest possible hook is `NoopHook`, it's basically a runnable hook but does nothing. 
