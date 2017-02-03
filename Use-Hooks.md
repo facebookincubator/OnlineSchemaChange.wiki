@@ -46,3 +46,6 @@ if args.command == 'copy':
 # Execute main logic
 cmd.op()
 ```
+
+Change `after_init_connection` to whatever hook point you want, and `MyNewHook` to the hook class you've implemented.
+Then run `osc_cli`, you will see relevant line about hook being triggered in the log output.  
