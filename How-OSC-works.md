@@ -13,7 +13,7 @@ The change capture table is referred to as the deltas table. It has has all colu
 
 
 
-##DUMP
+## DUMP
 
 A consistent snapshot will be open to give us a stale view of the data in the existing table. We then use “SELECT INTO OUTFILE” to dump data from existing table into on disk files by chunks. Notice that INSERT INTO ... SELECT FROM is not an option here, because it will hold gap lock when scanning rows and block concurrent writes. Also we avoid fetching from database into Python and insert back to avoid SQL regeneration and dealing with encoding problems.
  
@@ -24,11 +24,11 @@ We then load all those on disk files back to database filling the shadow table u
 During dump & load phase, there are probably lots of DML happening against the existing table. We now need to use those change log recorded by the triggers we've created at the beginning to bring the shadow table forward to a more fresh state. This phase can repeat several times because during each round of replay there're more DMLs coming into MySQL for us to catch up.
 Again we will not fetch actual data from delta table, but only delta IDs and delta type. With both information available we can form a replay query depending on the change type. 
 
-##CHECKSUM
+## CHECKSUM
 After moving shadow table forward to a state which is close to existing table's current state, we now can compare the data consistency between two tables. 
 We open a consistent snapshot at the beginning, and then do a quick replay to fill the gap between shadow and existing table. After this, in theory those two tables should be exactly the same inside current transaction. We then use crc32 to calculate checksums for each chunk from existing table. When this is finished, we will close the transaction to keep the history length small. This is possible because the shadow will not change without further replay. It's exactly the same no matter it's inside and outside of the transaction. We then generate the checksums for shadow table. In the end, we compare the checksum, and bail out immediately if there's a mismatch.    
 
-##CUT-OVER
+## CUT-OVER
 Now everything is ready, we can proceed to bring the shadow table online. The whole cut over process looks like below:
 
 * Another round of replay is required to move shadow table forward, and as close to existing table as possible. 
@@ -38,5 +38,5 @@ Now everything is ready, we can proceed to bring the shadow table online. The wh
 
  Notice that we are not able to do an atomic rename here because of the limitation in MySQL. We have to use two separate ALTER TABLE RENAME statements. Since alter table causes an implicit commit in innodb, innodb locks get released after the first alter table. So any transaction that sneaks in after the first alter table and before the second alter table gets a 'table not found' error. The second alter table is expected to be very fast though because shadow table is not visible to other transactions and so there is no need to wait.
 
-##CLEANUP
+## CLEANUP
 Drop all the triggers and old table. The new schema is now ready to use! 
