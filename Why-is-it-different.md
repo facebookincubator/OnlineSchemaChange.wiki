@@ -11,8 +11,9 @@ Apart from that, Facebook internally has a limited number of workloads compared 
 
 ## More than just ALTER TABLE
 
-The native `ALTER TABLE` has some limitations and cannot cover all the schema change scenarios. For example ignore the duplicates while adding unique indexes on InnoDB. We try to make OSC being able to cover all our daily schema change requests, so we implemented a superset of operations supported by MySQL server.
+The native `ALTER TABLE` has some limitations and cannot cover all the schema change scenarios. For example: ignore the duplicates while adding unique indexes on InnoDB. We try to make OSC being able to cover all our daily schema change requests, so we implemented a superset of operations supported by MySQL server.
 
+Using an asynchronous reload & replay logic internally, OSC gains the ability to test new schema against replication stream before putting them in use. As you may have known, MySQL supports replicating into a different table scheme by following  certain set of rules. This enables us to perform schema changes on replicas first for test, but also the possibility to break them with improper schema change operations. Using OSC instead of direct `ALTER TABLE` gives you a chance to detect this before breaking the production. 
 
 ## Optimized for catchup 
 
