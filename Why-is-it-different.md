@@ -2,7 +2,7 @@
 Facebook's OnlineSchemaChange (aka OSC) isn't meant to replace all the existing solutions of online schema changes. Instead we implemented it to fill the missing pieces of existing approaches which are needed in Facebook.
 
 
-## Consistency Check
+## Consistency check
 
 In Facebook we treat data consistency more than anything else. A human written tool is always vulnerable to bugs. Make OSC being able to bail out before causing corruptions to existing data is very important and not supported in all existing online schema change tools. 
 
@@ -17,3 +17,10 @@ The native `ALTER TABLE` has some limitations and cannot cover all the schema ch
 ## Optimized for catchup 
 
 For write intensive workload, it's very important for OSC to replay the changes faster than the incoming request rate. Otherwise the shadow will always fall behind the one in use. We use a grouping logic during replay stage to speed up the catchup. For certain workloads OSC is able to replay changes 4x faster than the replication stream because of the optimization which make schema change for heavily written tables possible.
+
+
+## OSC as a class
+
+Shell out to execute a binary tool isn't really a good way to write automation. That's why we make OSC main logic a standalone Python class. This means if you want to integrate OSC deeply inside your infrastructure, and you happen to use Python as a programming language, this will be much easier for you to interact with OSC than any other schema changes tool. 
+
+By using OSC as a Python class, you then can have more insights about the OSC progress, more controls on how OSC is running, etc. 
