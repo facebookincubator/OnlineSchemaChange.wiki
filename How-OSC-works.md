@@ -17,10 +17,10 @@ The change capture table is referred to as the deltas table. It has has all colu
 
 A consistent snapshot will be open to give us a stale view of the data in the existing table. We then use “SELECT INTO OUTFILE” to dump data from existing table into on disk files by chunks. Notice that INSERT INTO ... SELECT FROM is not an option here, because it will hold gap lock when scanning rows and block concurrent writes. Also we avoid fetching from database into Python and insert back to avoid SQL regeneration and dealing with encoding problems.
  
-##LOAD
+## LOAD
 We then load all those on disk files back to database filling the shadow table using LOAD DATA INFILE. Each file will be removed from disk after being load successfully. So the disk space required for each schema change is approximately the same as the original table. It may require more if the existing table is well compressed. 
 
-##REPLAY
+## REPLAY
 During dump & load phase, there are probably lots of DML happening against the existing table. We now need to use those change log recorded by the triggers we've created at the beginning to bring the shadow table forward to a more fresh state. This phase can repeat several times because during each round of replay there're more DMLs coming into MySQL for us to catch up.
 Again we will not fetch actual data from delta table, but only delta IDs and delta type. With both information available we can form a replay query depending on the change type. 
 
