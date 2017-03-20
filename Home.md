@@ -7,6 +7,7 @@
 **Use `test_cli.py` to go through all integration test cases to make sure `OSC` supports your MySQL environment.**
 
 Basic
+* [[Why OSC is different|Why-is-it-different]]
 * [[How OSC works|How-OSC-works]]
 * [[Best Practice|Best-Practice]]
 * [[Limitation|Limitation]]
