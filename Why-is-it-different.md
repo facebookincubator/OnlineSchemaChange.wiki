@@ -20,6 +20,11 @@ Using an asynchronous reload & replay logic internally, OSC gains the ability to
 For write intensive workload, it's very important for OSC to replay the changes faster than the incoming request rate. Otherwise the shadow will always fall behind the one in use. We use a grouping logic during replay stage to speed up the catchup. For certain workloads OSC is able to replay changes 4x faster than the replication stream because of the optimization which make schema change for heavily written tables possible.
 
 
+## MyRocks ready
+
+Since MyRocks has been widely adopted in Facebook, OSC has been proved itself to be successful with the new MySQL engine. 
+
+
 ## OSC as a class
 
 Shell out to execute a binary tool isn't really a good way to write automation. That's why we make OSC main logic a standalone Python class. This means if you want to integrate OSC deeply inside your infrastructure, and you happen to use Python as a programming language, this will be much easier for you to interact with OSC than any other schema changes tool. 
