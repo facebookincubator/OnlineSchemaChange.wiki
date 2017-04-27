@@ -1,4 +1,5 @@
 Basic
+* [[Special Things about OSC|Special-Things-About-OSC]]
 * [[How OSC works|How-OSC-works]]
 * [[Best Practice|Best-Practice]]
 * [[Limitation|Limitation]]
